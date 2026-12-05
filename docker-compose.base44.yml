@@ -1,0 +1,22 @@
+services:
+  web:
+    image: node:22-alpine
+    restart: on-failure
+    working_dir: /app
+    command: ["node", "serve.mjs"]
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./:/app
+    environment:
+      - BASE44_PREVIEW_MODE
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:3000/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+      start_period: 8s
+    labels:
+      base44.project: "GodUpload File Analytics"
+      base44.kind: "web"
+      base44.port: "3000"
