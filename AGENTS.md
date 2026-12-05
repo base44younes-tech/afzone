@@ -14,6 +14,7 @@ docker compose -f docker-compose.base44.yml up -d
 `serve.mjs` (Node built-ins only) serves the page on port 3000:
 - `/` → redirects to `/GodUpload-Create-Post.html`
 - `/download` → same file with `Content-Disposition: attachment`
+- `/download.zip` → the deliverable plus server/compose/docs as `GodUpload-Create-Post.zip`
 - `/health` → `ok`
 
 ## Verify
