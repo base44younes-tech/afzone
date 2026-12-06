@@ -1,11 +1,15 @@
 services:
   web:
-    image: nginx:1.27-alpine
+    build:
+      context: .
+      dockerfile: .base44/Dockerfile
+    image: godupload-reader-web
     ports:
       - "3000:80"
     volumes:
       - ./GodUpload-Article-Reader.html:/usr/share/nginx/html/GodUpload-Article-Reader.html:ro
       - ./.base44/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - ./.base44/40-build-zip.sh:/docker-entrypoint.d/40-build-zip.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1/GodUpload-Article-Reader.html || exit 1"]
       interval: 10s
